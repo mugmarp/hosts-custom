@@ -1,0 +1,9 @@
+{
+  "name": "HaGeZi NSFW",
+  "description": "HaGeZi NSFW blocklist - adult content",
+  "homeurl": "https://github.com/hagezi/dns-blocklists",
+  "frequency": "daily",
+  "issues": "https://github.com/hagezi/dns-blocklists/issues",
+  "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/nsfw.txt",
+  "license": "MIT"
+}

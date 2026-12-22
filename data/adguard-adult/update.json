@@ -1,0 +1,9 @@
+{
+  "name": "EasyList Adult",
+  "description": "EasyList adult ad servers + popup + thirdparty",
+  "homeurl": "https://github.com/easylist/easylist",
+  "frequency": "daily",
+  "issues": "https://github.com/easylist/easylist/issues",
+  "url": "https://raw.githubusercontent.com/easylist/easylist/master/easylist_adult/adult_adservers.txt",
+  "license": "MIT"
+}

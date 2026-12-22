@@ -1,0 +1,9 @@
+{
+  "name": "OISD Big",
+  "description": "OISD big blocklist - ads, tracking, malware, NSFW",
+  "homeurl": "https://github.com/sjhgvr/oisd",
+  "frequency": "daily",
+  "issues": "https://github.com/sjhgvr/oisd/issues",
+  "url": "https://raw.githubusercontent.com/sjhgvr/oisd/main/oisd_big.txt",
+  "license": "MIT"
+}
