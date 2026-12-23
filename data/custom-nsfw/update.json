@@ -1,0 +1,9 @@
+{
+  "name": "Custom NSFW Captures",
+  "description": "NSFW domains captured from live network traffic (block1.txt + block2.txt), filtered for infra/.lan artifacts",
+  "homeurl": "https://github.com/mugmarp/nsfw-hosts",
+  "frequency": "manual",
+  "issues": "https://github.com/mugmarp/nsfw-hosts/issues",
+  "url": "https://raw.githubusercontent.com/mugmarp/nsfw-hosts/master/data/custom-nsfw/hosts",
+  "license": "MIT"
+}
