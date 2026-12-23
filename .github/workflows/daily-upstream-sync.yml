@@ -1,0 +1,84 @@
+name: Daily Upstream Sync
+
+on:
+  schedule:
+    - cron: '0 3 * * *'  # 03:00 UTC daily
+  workflow_dispatch:  # manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  sync-upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    
+    steps:
+      - name: Checkout nsfw-hosts
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      
+      - name: Add upstream remote
+        run: |
+          git remote add upstream https://github.com/StevenBlack/hosts.git || true
+          git fetch upstream master
+      
+      - name: Merge upstream changes
+        run: |
+          # Merge upstream master into our master
+          git merge upstream/master --allow-unrelated-histories -m "Sync upstream StevenBlack/hosts $(date -u +%Y-%m-%d)" || true
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install requests
+      
+      - name: Update sources and regenerate hosts
+        run: |
+          python3 updateHostsFile.py --auto
+      
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "No changes after upstream sync"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "Changes detected"
+          fi
+      
+      - name: Commit and push changes
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git add -A
+          git commit -m "Daily upstream sync $(date -u +%Y-%m-%d)
+          
+          - Merged upstream StevenBlack/hosts updates
+          - Regenerated alternates with OISD, HaGeZi NSFW, EasyList Adult sources
+          - Custom NSFW captures preserved"
+          git push origin master
+      
+      - name: Summary
+        run: |
+          echo "## Daily Sync Summary" >> $GITHUB_STEP_SUMMARY
+          echo "- Upstream: StevenBlack/hosts master" >> $GITHUB_STEP_SUMMARY
+          echo "- Sources: OISD big, HaGeZi NSFW, EasyList Adult + custom captures" >> $GITHUB_STEP_SUMMARY
+          echo "- Date: $(date -u)" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.changes.outputs.changed }}" = "true" ]; then
+            echo "- Status: **Changes pushed**" >> $GITHUB_STEP_SUMMARY
+            git diff --stat HEAD~1 >> $GITHUB_STEP_SUMMARY || true
+          else
+            echo "- Status: No changes" >> $GITHUB_STEP_SUMMARY
+          fi
