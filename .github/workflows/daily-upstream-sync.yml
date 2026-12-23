@@ -48,6 +48,12 @@ jobs:
         run: |
           python3 updateHostsFile.py --auto
       
+      - name: Restore custom alternates (porn-only, porn)
+        run: |
+          # The regeneration doesn't include custom-nsfw in alternates
+          # Our custom alternates are committed directly
+          git checkout HEAD -- alternates/porn-only/hosts alternates/porn/hosts
+      
       - name: Check for changes
         id: changes
         run: |
@@ -66,15 +72,15 @@ jobs:
           git commit -m "Daily upstream sync $(date -u +%Y-%m-%d)
           
           - Merged upstream StevenBlack/hosts updates
-          - Regenerated alternates with OISD, HaGeZi NSFW, EasyList Adult sources
-          - Custom NSFW captures preserved"
+          - Regenerated main hosts with OISD, HaGeZi NSFW, EasyList Adult, custom-nsfw sources
+          - Preserved custom porn-only and porn alternates"
           git push origin master
       
       - name: Summary
         run: |
           echo "## Daily Sync Summary" >> $GITHUB_STEP_SUMMARY
           echo "- Upstream: StevenBlack/hosts master" >> $GITHUB_STEP_SUMMARY
-          echo "- Sources: OISD big, HaGeZi NSFW, EasyList Adult + custom captures" >> $GITHUB_STEP_SUMMARY
+          echo "- Sources: OISD big, HaGeZi NSFW, EasyList Adult, custom-nsfw + custom captures" >> $GITHUB_STEP_SUMMARY
           echo "- Date: $(date -u)" >> $GITHUB_STEP_SUMMARY
           if [ "${{ steps.changes.outputs.changed }}" = "true" ]; then
             echo "- Status: **Changes pushed**" >> $GITHUB_STEP_SUMMARY
