@@ -3,6 +3,11 @@
 # shellcheck enable=require-variable-braces
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+# Format with: shfmt -i=2 -ci -w stats.sh
+
+>>>>>>> upstream/master
 =======
 # Format with: shfmt -i=2 -ci -w stats.sh
 
@@ -12,7 +17,11 @@ set -euo pipefail
 # Ensure required tools are installed
 for tool in git jq; do
 <<<<<<< HEAD
+<<<<<<< HEAD
   if ! command -v "${tool}" > /dev/null 2>&1; then
+=======
+  if ! command -v "${tool}" >/dev/null 2>&1; then
+>>>>>>> upstream/master
 =======
   if ! command -v "${tool}" >/dev/null 2>&1; then
 >>>>>>> upstream/master
@@ -21,6 +30,7 @@ for tool in git jq; do
   fi
 done
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 # Clear output file
 : > stats.out
@@ -78,6 +88,8 @@ for line in "${taglist[@]}"; do
   ' >> stats.out 2> /dev/null || true
 done
 =======
+=======
+>>>>>>> upstream/master
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 # As jq arguments the blobs would hit Linux's 128 KiB per-argument limit.
@@ -99,4 +111,7 @@ if [[ -z "${stats}" ]]; then
 fi
 
 printf '%s\n' "${stats}" >stats.out
+<<<<<<< HEAD
+>>>>>>> upstream/master
+=======
 >>>>>>> upstream/master
